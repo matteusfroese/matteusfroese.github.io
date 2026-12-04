@@ -177,11 +177,14 @@ createRatingQuestions(
     flavourGroups
 );
 
+
 function getRatings(groups, prefix) {
     const ratings = {};
 
     groups.forEach(group => {
-        const inputName = prefix + "-" + group.name.replaceAll(" ", "-");
+        const inputName = prefix + "_" +
+            group.name.toLowerCase().replaceAll(" ", "-");
+
         const selected = document.querySelector(
             `input[name="${inputName}"]:checked`
         );
@@ -193,6 +196,7 @@ function getRatings(groups, prefix) {
 
     return ratings;
 }
+
 
 function getFormPreferences() {
     const form = document.querySelector("#cheese");
@@ -224,7 +228,8 @@ async function loadCheeses() {
 
     allCheeses = results.data;
 
-    console.log(cheeses);
+    console.log("Number of cheeses loaded:", allCheeses.length);
+    console.log("First cheese:", allCheeses[0]);
 }
 
 loadCheeses().catch(error => {
