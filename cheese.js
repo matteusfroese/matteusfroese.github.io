@@ -227,7 +227,9 @@ async function loadCheeses() {
     console.log(cheeses);
 }
 
-loadCheeses();
+loadCheeses().catch(error => {
+    console.error("Error loading cheese data:", error);
+});
 
 function getRindCategory(rindValue) {
     const rind = (rindValue || "").toLowerCase().trim();
@@ -381,4 +383,23 @@ function getCheeseRecommendations(preferences) {
     return scoredCheeses;
 }
 
+
+const cheeseForm = document.querySelector("#cheese");
+
+cheeseForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    if (allCheeses.length === 0) {
+    alert("The cheese data is still loading. Please try again in a moment.");
+    return;
+}
+
+    // Collect the visitor's preferences
+    const preferences = getFormPreferences();
+
+    // Generate the recommendations
+    const recommendations = getCheeseRecommendations(preferences);
+
+    // Display the results
+    displayRecommendations(recommendations);
+});
 
