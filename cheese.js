@@ -257,3 +257,15 @@ function filterCheeses(preferences) {
         return true;
     });
 }
+
+
+const testPreferences = {
+    milk: ["cow"],
+    cheeseType: ["soft"],
+    rind: [],
+    textureRatings: {},
+    flavourRatings: {}
+};
+
+console.log("Filtered cheeses:", filterCheeses(testPreferences));
+console.log("Number of matches:", filterCheeses(testPreferences).length);
