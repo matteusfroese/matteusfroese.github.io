@@ -194,7 +194,7 @@ function getRatings(groups, prefix) {
 }
 
 function getFormPreferences() {
-    const form = document.querySelector("#cheese-finder-form");
+    const form = document.querySelector("#cheese");
     const formData = new FormData(form);
 
     return {
@@ -205,3 +205,18 @@ function getFormPreferences() {
         flavourRatings: getRatings(flavourGroups, "flavour")
     };
 }
+
+
+async function loadCheeses() {
+    const response = await fetch("cheeses.csv");
+
+    if (!response.ok) {
+        throw new Error("Could not load the cheese data.");
+    }
+
+    const csvText = await response.text();
+
+    console.log(csvText);
+}
+
+loadCheeses();
