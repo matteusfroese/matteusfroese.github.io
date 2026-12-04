@@ -384,6 +384,61 @@ function getCheeseRecommendations(preferences) {
 }
 
 
+function displayRecommendations(recommendations) {
+    const resultsContainer = document.querySelector("#results-list");
+
+    // Clear any previous recommendations
+    resultsContainer.innerHTML = "";
+
+    // Show a message if no cheeses match
+    if (recommendations.length === 0) {
+        resultsContainer.textContent =
+            "No cheeses matched your selected preferences. Try changing your filters.";
+        return;
+    }
+
+    // Only display the top 10
+    const topCheeses = recommendations.slice(0, 10);
+
+    topCheeses.forEach(cheese => {
+        const cheeseCard = document.createElement("article");
+        cheeseCard.classList.add("cheese-card");
+
+        const name = document.createElement("h3");
+        name.textContent = cheese.cheese || "Unnamed cheese";
+
+        const details = document.createElement("p");
+        details.textContent = [
+            cheese.country,
+            cheese.region,
+            cheese.milk
+        ].filter(Boolean).join(" · ");
+
+        const score = document.createElement("p");
+        score.textContent =
+            `Match score: ${Math.round(cheese.overallScore * 100)}%`;
+
+        cheeseCard.appendChild(name);
+        cheeseCard.appendChild(details);
+        cheeseCard.appendChild(score);
+
+        // Add a link if the cheese has a URL
+        if (cheese.url) {
+            const link = document.createElement("a");
+            link.href = cheese.url;
+            link.textContent = "Learn more about this cheese";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            cheeseCard.appendChild(link);
+        }
+
+        resultsContainer.appendChild(cheeseCard);
+    });
+}
+
+
+
 const cheeseForm = document.querySelector("#cheese");
 
 cheeseForm.addEventListener("submit", function(event) {
