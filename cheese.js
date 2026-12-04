@@ -144,6 +144,8 @@ function createRatingQuestions(containerId, questionName, groups) {
                 group.name.toLowerCase().replaceAll(" ", "-");
 
             input.value = rating.value;
+            
+            input.checked = rating.value === 0;
 
             label.appendChild(input);
 
