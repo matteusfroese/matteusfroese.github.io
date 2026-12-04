@@ -162,3 +162,16 @@ function createRatingQuestions(containerId, questionName, groups) {
     });
 
 }
+// Generate all texture questions
+createRatingQuestions(
+    "texture-questions",
+    "texture",
+    textureGroups
+);
+
+// Generate all flavour questions
+createRatingQuestions(
+    "flavour-questions",
+    "flavour",
+    flavourGroups
+);
