@@ -454,6 +454,10 @@ cheeseForm.addEventListener("submit", function(event) {
     // Generate the recommendations
     const recommendations = getCheeseRecommendations(preferences);
 
+    console.log("Collected preferences:", preferences);
+    console.log("Texture ratings:", preferences.textureRatings);
+    console.log("Flavour ratings:", preferences.flavourRatings);
+
     // Display the results
     displayRecommendations(recommendations);
 });
