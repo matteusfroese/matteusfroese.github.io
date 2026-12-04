@@ -1,3 +1,4 @@
+let allCheeses = [];
 
 const textureGroups = [
     {
@@ -221,9 +222,38 @@ async function loadCheeses() {
         skipEmptyLines: true
     });
 
-    const cheeses = results.data;
+    allCheeses = results.data;
 
     console.log(cheeses);
 }
 
 loadCheeses();
+
+function filterCheeses(preferences) {
+    return allCheeses.filter(cheese => {
+
+        // Milk preference
+        if (preferences.milk.length > 0) {
+            const milk = (cheese.milk || "").toLowerCase();
+
+            const matchesMilk = preferences.milk.some(
+                selected => milk.includes(selected.toLowerCase())
+            );
+
+            if (!matchesMilk) return false;
+        }
+
+        // Cheese type preference
+        if (preferences.cheeseType.length > 0) {
+            const type = (cheese.type || "").toLowerCase();
+
+            const matchesType = preferences.cheeseType.some(
+                selected => type.includes(selected.toLowerCase())
+            );
+
+            if (!matchesType) return false;
+        }
+
+        return true;
+    });
+}
