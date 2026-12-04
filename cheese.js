@@ -176,15 +176,32 @@ createRatingQuestions(
     flavourGroups
 );
 
+function getRatings(groups, prefix) {
+    const ratings = {};
+
+    groups.forEach(group => {
+        const inputName = prefix + "-" + group.name.replaceAll(" ", "-");
+        const selected = document.querySelector(
+            `input[name="${inputName}"]:checked`
+        );
+
+        if (selected) {
+            ratings[group.name] = Number(selected.value);
+        }
+    });
+
+    return ratings;
+}
 
 function getFormPreferences() {
-    const form = document.querySelector("#cheese");
-
+    const form = document.querySelector("#cheese-finder-form");
     const formData = new FormData(form);
 
     return {
         milk: formData.getAll("milk"),
         cheeseType: formData.getAll("cheeseType"),
-        rind: formData.getAll("rind")
+        rind: formData.getAll("rind"),
+        textureRatings: getRatings(textureGroups, "texture"),
+        flavourRatings: getRatings(flavourGroups, "flavour")
     };
 }
