@@ -178,7 +178,7 @@ createRatingQuestions(
 
 
 function getFormPreferences() {
-    const form = document.querySelector("#cheese-finder-form");
+    const form = document.querySelector("#cheese");
 
     const formData = new FormData(form);
 
