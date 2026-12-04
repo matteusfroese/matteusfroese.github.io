@@ -1,0 +1,164 @@
+
+const textureGroups = [
+    {
+        name: "Creamy and smooth",
+        characteristics: ["creamy", "smooth", "buttery", "spreadable"]
+    },
+    {
+        name: "Firm and dense",
+        characteristics: ["firm", "semi-firm", "dense", "compact", "close"]
+    },
+    {
+        name: "Crumbly and flaky",
+        characteristics: ["crumbly", "flaky", "brittle", "grainy"]
+    },
+    {
+        name: "Soft and gooey",
+        characteristics: ["soft", "runny", "gooey", "supple", "open", "oily", "sticky"]
+    },
+    {
+        name: "Springy and fluffy",
+        characteristics: ["elastic", "springy", "chewy", "stringy", "fluffy"]
+    },
+    {
+        name: "Dry and crystalline",
+        characteristics: ["dry", "crystalline", "chalky"]
+    }
+];
+
+
+
+const flavourGroups = [
+    {
+        name: "Mild and mellow",
+        characteristics: ["mild", "mellow", "subtle"]
+    },
+    {
+        name: "Creamy and buttery",
+        characteristics: ["creamy", "buttery", "smooth", "milky"]
+    },
+    {
+        name: "Fruity",
+        characteristics: ["fruity", "fruit", "citrusy", "lemony"]
+    },
+    {
+        name: "Sweet",
+        characteristics: ["sweet", "caramel", "butterscotch", "burnt caramel"]
+    },
+    {
+        name: "Nutty and woody",
+        characteristics: ["nutty", "woody"]
+    },
+    {
+        name: "Earthy and mushroomy",
+        characteristics: ["earthy", "mushroomy"]
+    },
+    {
+        name: "Tangy and acidic",
+        characteristics: ["tangy", "acidic", "sour", "tart"]
+    },
+    {
+        name: "Salty and savoury",
+        characteristics: ["salty", "savoury"]
+    },
+    {
+        name: "Umami and meaty",
+        characteristics: ["umami", "meaty"]
+    },
+    {
+        name: "Strong and pungent",
+        characteristics: ["strong", "pungent", "sharp", "full-flavoured", "piquant"]
+    },
+    {
+        name: "Herbal and garlicky",
+        characteristics: ["herbaceous", "garlicky"]
+    },
+    {
+        name: "Grassy and floral",
+        characteristics: ["grassy", "floral"]
+    },
+    {
+        name: "Smoky and toasted",
+        characteristics: ["smokey", "smoky", "toasted", "burnt"]
+    },
+    {
+        name: "Spicy",
+        characteristics: ["spicy"]
+    },
+    {
+        name: "Bitter",
+        characteristics: ["bitter"]
+    }
+];
+
+
+
+function createRatingQuestions(containerId, questionName, groups) {
+
+    // Find the HTML container where questions will appear
+    const container = document.getElementById(containerId);
+
+    // Our five possible ratings
+    const ratings = [
+        { label: "Hate", value: -2 },
+        { label: "Dislike", value: -1 },
+        { label: "Neutral", value: 0 },
+        { label: "Like", value: 1 },
+        { label: "Love", value: 2 }
+    ];
+
+    // Go through every group
+    groups.forEach(function(group) {
+
+        // Create a section for this question
+        const question = document.createElement("div");
+
+        // Add the question heading
+        const heading = document.createElement("h3");
+        heading.textContent = group.name;
+
+        question.appendChild(heading);
+
+        // Add the characteristics underneath
+        const description = document.createElement("p");
+        description.textContent = group.characteristics.join(" · ");
+
+        question.appendChild(description);
+
+        // Create a container for the five rating options
+        const options = document.createElement("div");
+
+        options.className = "rating-options";
+
+        // Create each of the five rating options
+        ratings.forEach(function(rating) {
+
+            const label = document.createElement("label");
+
+            const input = document.createElement("input");
+
+            input.type = "radio";
+
+            input.name = questionName + "_" +
+                group.name.toLowerCase().replaceAll(" ", "-");
+
+            input.value = rating.value;
+
+            label.appendChild(input);
+
+            label.appendChild(
+                document.createTextNode(" " + rating.label)
+            );
+
+            options.appendChild(label);
+
+        });
+
+        question.appendChild(options);
+
+        // Add the completed question to the page
+        container.appendChild(question);
+
+    });
+
+}
