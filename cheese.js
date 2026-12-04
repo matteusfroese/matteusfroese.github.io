@@ -216,7 +216,14 @@ async function loadCheeses() {
 
     const csvText = await response.text();
 
-    console.log(csvText);
+    const results = Papa.parse(csvText, {
+        header: true,
+        skipEmptyLines: true
+    });
+
+    const cheeses = results.data;
+
+    console.log(cheeses);
 }
 
 loadCheeses();
