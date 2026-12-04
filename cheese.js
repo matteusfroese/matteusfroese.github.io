@@ -175,3 +175,16 @@ createRatingQuestions(
     "flavour",
     flavourGroups
 );
+
+
+function getFormPreferences() {
+    const form = document.querySelector("#cheese-finder-form");
+
+    const formData = new FormData(form);
+
+    return {
+        milk: formData.getAll("milk"),
+        cheeseType: formData.getAll("cheeseType"),
+        rind: formData.getAll("rind")
+    };
+}
