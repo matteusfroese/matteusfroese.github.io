@@ -229,6 +229,29 @@ async function loadCheeses() {
 
 loadCheeses();
 
+function getRindCategory(rindValue) {
+    const rind = (rindValue || "").toLowerCase().trim();
+
+    // No rind
+    if (!rind || rind === "rindless") {
+        return "no-rind";
+    }
+
+    // Bloomy rind
+    if (rind.includes("bloomy") || rind.includes("mold ripened")) {
+        return "bloomy";
+    }
+
+    // Washed rind
+    if (rind.includes("washed")) {
+        return "washed";
+    }
+
+    // All other named rind types
+    return "artificial";
+}
+
+
 function filterCheeses(preferences) {
     return allCheeses.filter(cheese => {
 
@@ -254,18 +277,108 @@ function filterCheeses(preferences) {
             if (!matchesType) return false;
         }
 
+        // Rind preference
+        if (preferences.rind.length > 0) {
+            const rindCategory = getRindCategory(cheese.rind);
+
+            if (!preferences.rind.includes(rindCategory)) {
+                return false;
+    }
+}
         return true;
     });
 }
 
 
-const testPreferences = {
-    milk: ["cow"],
-    cheeseType: ["soft"],
-    rind: [],
-    textureRatings: {},
-    flavourRatings: {}
-};
 
-console.log("Filtered cheeses:", filterCheeses(testPreferences));
-console.log("Number of matches:", filterCheeses(testPreferences).length);
+function calculatePreferenceScore(cheese, groups, ratings, fieldName) {
+    let totalScore = 0;
+    let matchedGroups = 0;
+
+    // Get the cheese's characteristics from the CSV
+    const characteristics = (cheese[fieldName] || "")
+        .toLowerCase()
+        .split(",")
+        .map(item => item.trim());
+
+    // Check each preference group
+    groups.forEach(group => {
+        const rating = ratings[group.name];
+
+        // Skip groups the visitor hasn't rated
+        if (rating === undefined) return;
+
+        // Check whether the cheese matches this group
+        const matches = group.characteristics.some(characteristic =>
+            characteristics.includes(characteristic.toLowerCase())
+        );
+
+        // Count this group only once
+        if (matches) {
+            totalScore += rating;
+            matchedGroups++;
+        }
+    });
+
+    // No matching rated groups means a score of zero
+    if (matchedGroups === 0) {
+        return 0;
+    }
+
+    // Normalize the score to a range of -1 to +1
+    const maxPossibleScore = matchedGroups * 2;
+
+    return totalScore / maxPossibleScore;
+}
+
+
+function calculateCheeseScore(cheese, preferences) {
+    const textureScore = calculatePreferenceScore(
+        cheese,
+        textureGroups,
+        preferences.textureRatings,
+        "texture"
+    );
+
+    const flavourScore = calculatePreferenceScore(
+        cheese,
+        flavourGroups,
+        preferences.flavourRatings,
+        "flavor"
+    );
+
+    const overallScore = (textureScore + flavourScore) / 2;
+
+    return {
+        textureScore,
+        flavourScore,
+        overallScore
+    };
+}
+
+
+
+function getCheeseRecommendations(preferences) {
+
+    // First, apply the required filters
+    const filteredCheeses = filterCheeses(preferences);
+
+    // Calculate scores for the remaining cheeses
+    const scoredCheeses = filteredCheeses.map(cheese => {
+        const scores = calculateCheeseScore(cheese, preferences);
+
+        return {
+            ...cheese,
+            ...scores
+        };
+    });
+
+    // Sort from highest score to lowest score
+    scoredCheeses.sort((a, b) =>
+        b.overallScore - a.overallScore
+    );
+
+    return scoredCheeses;
+}
+
+
