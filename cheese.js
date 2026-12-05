@@ -588,7 +588,7 @@ cheeseForm.addEventListener("submit", function(event) {
     preferences
 );
 document.querySelector("#preference-distance").textContent =
-    `Your taste in cheese is: ${Math.round((-(distance.totaldistance / 104) + 1) * 100)}% correct (compared to my taste in cheese)`;
+    `Your taste in cheese is: ${Math.round((-(distance.totalDistance / 104) + 1) * 100)}% correct (compared to my taste in cheese)`;
 
     console.log("Collected preferences:", preferences);
     console.log("Texture ratings:", preferences.textureRatings);
