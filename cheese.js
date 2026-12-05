@@ -115,16 +115,11 @@ function createRatingQuestions(containerId, questionName, groups) {
         const question = document.createElement("div");
 
         // Add the question heading
-        const heading = document.createElement("h3");
-        heading.textContent = group.name;
+        const heading = document.createElement("h5");
+        heading.textContent =
+            `${group.name} (${group.characteristics.join(", ")}, ...)`;
 
         question.appendChild(heading);
-
-        // Add the characteristics underneath
-        const description = document.createElement("p");
-        description.textContent = group.characteristics.join(", ");
-
-        question.appendChild(description);
 
         // Create a container for the five rating options
         const options = document.createElement("div");
