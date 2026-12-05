@@ -122,7 +122,7 @@ function createRatingQuestions(containerId, questionName, groups) {
 
         // Add the characteristics underneath
         const description = document.createElement("p");
-        description.textContent = group.characteristics.join(" · ");
+        description.textContent = group.characteristics.join(", ");
 
         question.appendChild(description);
 
@@ -405,7 +405,14 @@ function displayRecommendations(recommendations) {
     }
 
     // Only display the top 10
-    const topCheeses = recommendations.slice(0, 10);
+    const minimumToShow = 10;
+    const cutoffScore = recommendations[
+        Math.min(minimumToShow, recommendations.length) - 1
+    ]?.overallScore;
+
+const topCheeses = recommendations.filter((cheese, index) => {
+    return index < minimumToShow || cheese.overallScore === cutoffScore;
+});
 
     topCheeses.forEach(cheese => {
         const cheeseCard = document.createElement("article");
@@ -414,26 +421,31 @@ function displayRecommendations(recommendations) {
         const name = document.createElement("h3");
         name.textContent = cheese.cheese || "Unnamed cheese";
 
-        const details = document.createElement("p");
-        details.textContent = [
-            cheese.country,
-            cheese.region,
-            cheese.milk
-        ].filter(Boolean).join(" · ");
+       const details = document.createElement("p");
+details.textContent =
+    `Country: ${cheese.country || "Unknown"} - ` +
+    `Region: ${cheese.region || "Unknown"} - ` +
+    `Milk type: ${cheese.milk || "Unknown"}`;
+
+const characteristics = document.createElement("p");
+characteristics.textContent =
+    `Texture: ${cheese.texture || "Not specified"} - ` +
+    `Flavour: ${cheese.flavor || "Not specified"}`;
 
         const score = document.createElement("p");
         score.textContent =
-            `Match score: ${Math.round(cheese.overallScore * 100)}%`;
+            `Match score: ${Math.round((cheese.overallScore + 1) * 50)}%`;
 
         cheeseCard.appendChild(name);
         cheeseCard.appendChild(details);
+        cheeseCard.appendChild(characteristics);
         cheeseCard.appendChild(score);
 
         // Add a link if the cheese has a URL
         if (cheese.url) {
             const link = document.createElement("a");
             link.href = cheese.url;
-            link.textContent = "Learn more about this cheese";
+            link.textContent = "Link to Cheese.com";
             link.target = "_blank";
             link.rel = "noopener noreferrer";
 
