@@ -390,6 +390,120 @@ function getCheeseRecommendations(preferences) {
     return scoredCheeses;
 }
 
+const myPreferences = {
+    milk: [],
+    cheeseType: [],
+    rind: [],
+
+    textureRatings: {
+        "Creamy and smooth": 0,
+        "Firm and dense": 0,
+        "Crumbly and flaky": 0,
+        "Soft and gooey": 0,
+        "Springy and fluffy": 0,
+        "Dry and crystalline": 0
+    },
+
+    flavourRatings: {
+        "Mild and mellow": 0,
+        "Creamy and buttery": 0,
+        "Fruity": 0,
+        "Sweet": 0,
+        "Nutty and woody": 0,
+        "Earthy and mushroomy": 0,
+        "Tangy and acidic": 0,
+        "Salty and savoury": 0,
+        "Umami and meaty": 0,
+        "Strong and pungent": 0,
+        "Herbal and garlicky": 0,
+        "Grassy and floral": 0,
+        "Smoky and toasted": 0,
+        "Spicy": 0,
+        "Bitter": 0
+    }
+};
+
+const checkboxOptions = {
+    milk: ["cow", "goat", "sheep", "water buffalo"],
+    cheeseType: [
+        "Soft", "Semi-soft", "Semi-firm", "Firm",
+        "Semi-hard", "Hard", "Fresh", "Blue"
+    ],
+    rind: ["bloomy", "washed", "artificial", "no-rind"]
+};
+
+function calculateRatingDistance(myRatings, visitorRatings) {
+    let distance = 0;
+
+    Object.keys(myRatings).forEach(category => {
+        distance += Math.abs(
+            myRatings[category] - visitorRatings[category]
+        );
+    });
+
+    return distance;
+}
+
+
+function calculateCheckboxDistance(myChoices, visitorChoices, allOptions) {
+    let distance = 0;
+
+    allOptions.forEach(option => {
+        const ISelected = myChoices.includes(option);
+        const visitorSelected = visitorChoices.includes(option);
+
+        if (ISelected !== visitorSelected) {
+            distance += 2;
+        }
+    });
+
+    return distance;
+}
+
+function calculateTotalDistance(myPreferences, visitorPreferences) {
+    const milkDistance = calculateCheckboxDistance(
+        myPreferences.milk,
+        visitorPreferences.milk,
+        checkboxOptions.milk
+    );
+
+    const typeDistance = calculateCheckboxDistance(
+        myPreferences.cheeseType,
+        visitorPreferences.cheeseType,
+        checkboxOptions.cheeseType
+    );
+
+    const rindDistance = calculateCheckboxDistance(
+        myPreferences.rind,
+        visitorPreferences.rind,
+        checkboxOptions.rind
+    );
+
+    const textureDistance = calculateRatingDistance(
+        myPreferences.textureRatings,
+        visitorPreferences.textureRatings
+    );
+
+    const flavourDistance = calculateRatingDistance(
+        myPreferences.flavourRatings,
+        visitorPreferences.flavourRatings
+    );
+
+    return {
+        milkDistance,
+        typeDistance,
+        rindDistance,
+        textureDistance,
+        flavourDistance,
+        totalDistance:
+            milkDistance +
+            typeDistance +
+            rindDistance +
+            textureDistance +
+            flavourDistance
+    };
+}
+
 
 function displayRecommendations(recommendations) {
     const resultsContainer = document.querySelector("#results-list");
@@ -472,6 +586,12 @@ cheeseForm.addEventListener("submit", function(event) {
 
     // Generate the recommendations
     const recommendations = getCheeseRecommendations(preferences);
+    const distance = calculateTotalDistance(
+    myPreferences,
+    preferences
+);
+document.querySelector("#preference-distance").textContent =
+    `Your total distance from my preferences: ${distance.totalDistance}`;
 
     console.log("Collected preferences:", preferences);
     console.log("Texture ratings:", preferences.textureRatings);
