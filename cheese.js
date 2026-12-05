@@ -390,7 +390,7 @@ const myPreferences = {
         "semi-firm", "firm",
         "semi-hard", "fresh"
     ],
-    rind: ["bloomy", "washed", "artificial", "no-rind"]
+    rind: ["bloomy", "washed", "artificial", "no-rind"],
 
     textureRatings: {
         "Creamy and smooth": 1,
