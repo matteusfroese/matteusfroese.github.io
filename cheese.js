@@ -116,8 +116,7 @@ function createRatingQuestions(containerId, questionName, groups) {
 
         // Add the question heading
         const heading = document.createElement("h5");
-        heading.textContent =
-            `${group.name} (${group.characteristics.join(", ")}, ...)`;
+        heading.textContent = group.characteristics.join(", ");
 
         question.appendChild(heading);
 
@@ -386,43 +385,46 @@ function getCheeseRecommendations(preferences) {
 }
 
 const myPreferences = {
-    milk: [],
-    cheeseType: [],
-    rind: [],
+    milk: ["cow", "goat", "sheep", "water buffalo", "yak"],
+    cheeseType: [
+        "semi-firm", "firm",
+        "semi-hard", "fresh"
+    ],
+    rind: ["bloomy", "washed", "artificial", "no-rind"]
 
     textureRatings: {
-        "Creamy and smooth": 0,
-        "Firm and dense": 0,
-        "Crumbly and flaky": 0,
-        "Soft and gooey": 0,
-        "Springy and fluffy": 0,
-        "Dry and crystalline": 0
+        "Creamy and smooth": 1,
+        "Firm and dense": 1,
+        "Crumbly and flaky": -1,
+        "Soft and gooey": -1,
+        "Springy and fluffy": 2,
+        "Dry and crystalline": -1
     },
 
     flavourRatings: {
-        "Mild and mellow": 0,
-        "Creamy and buttery": 0,
-        "Fruity": 0,
-        "Sweet": 0,
-        "Nutty and woody": 0,
-        "Earthy and mushroomy": 0,
-        "Tangy and acidic": 0,
-        "Salty and savoury": 0,
-        "Umami and meaty": 0,
-        "Strong and pungent": 0,
-        "Herbal and garlicky": 0,
-        "Grassy and floral": 0,
-        "Smoky and toasted": 0,
-        "Spicy": 0,
-        "Bitter": 0
+        "Mild and mellow": 1,
+        "Creamy and buttery": 1,
+        "Fruity": 2,
+        "Sweet": 2,
+        "Nutty and woody": 2,
+        "Earthy and mushroomy": 1,
+        "Tangy and acidic": 1,
+        "Salty and savoury": 1,
+        "Umami and meaty": -1,
+        "Strong and pungent": 1,
+        "Herbal and garlicky": 1,
+        "Grassy and floral": 2,
+        "Smoky and toasted": 2,
+        "Spicy": 1,
+        "Bitter": -2
     }
 };
 
 const checkboxOptions = {
-    milk: ["cow", "goat", "sheep", "water buffalo"],
+    milk: ["cow", "goat", "sheep", "water buffalo", "yak"],
     cheeseType: [
-        "Soft", "Semi-soft", "Semi-firm", "Firm",
-        "Semi-hard", "Hard", "Fresh", "Blue"
+        "soft", "semi-soft", "semi-firm", "firm",
+        "semi-hard", "hard", "fresh", "blue"
     ],
     rind: ["bloomy", "washed", "artificial", "no-rind"]
 };
@@ -586,7 +588,7 @@ cheeseForm.addEventListener("submit", function(event) {
     preferences
 );
 document.querySelector("#preference-distance").textContent =
-    `Your total distance from my preferences: ${distance.totalDistance}`;
+    `Your taste in cheese is: ${Math.round((-(distance.totaldistance / 104) + 1) * 100)}% correct (compared to my taste in cheese)`;
 
     console.log("Collected preferences:", preferences);
     console.log("Texture ratings:", preferences.textureRatings);
